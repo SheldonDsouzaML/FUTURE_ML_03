@@ -1,97 +1,66 @@
-# FUTURE_ML_03
+# Customer Support Chatbot
 
-# 🤖 Task 3 – Customer Support Chatbot
+A conversational customer-support prototype developed during the Future Interns Machine Learning Internship. The application combines Dialogflow for intent recognition with Streamlit for a lightweight user interface.
 
-This project was completed as part of the **Future Interns Machine Learning Internship (Task 3)**.  
-The goal was to build an **AI-powered chatbot** that provides automated customer support using **Dialogflow + Streamlit**.
+## Features
 
----
+- Greeting and common FAQ responses.
+- Intent-based routing through Dialogflow.
+- Fallback handling when an input is not recognised.
+- Entity extraction for structured information such as order references.
+- Streamlit interface for interacting with the chatbot.
 
-## 🔑 Features  
-- 👋 Greeting message (*“Hi! How can I help you?”*)  
-- ❓ Answers for common FAQs (orders, technical issues, etc.)  
-- 🧠 Smart fallback when input is not understood  
-- 📊 Extracts structured info (order numbers, names) using Dialogflow entities  
-- 💻 Simple, interactive frontend with **Streamlit** 
+## Architecture
 
----
+1. A user submits a message through the Streamlit interface.
+2. The application sends the message to the Dialogflow agent.
+3. Dialogflow identifies the matching intent and any configured entities.
+4. The application displays the response or a fallback message.
 
-## 🛠️ Tools & Libraries
-- **Dialogflow** (Natural Language Processing & intent detection)  
-- **Streamlit** (Frontend web app)  
-- **Google Cloud SDK** (service account authentication)  
+## Technology
 
----
+- Dialogflow
+- Streamlit
+- Python
+- Google Cloud service-account authentication
 
-## 📂 Repository Structure
-```
-Customer_Support_Chatbot/
-│── notebooks/
-│   └── chatbot_dev.ipynb         # (Optional) if you want to show intent/entity training process
-│
-│── src/
-│   └── app.py                    # Main chatbot app (Streamlit + Dialogflow)
-│
-│── configs/
-│   └── service_account.json       # Dialogflow credentials (DO NOT share publicly)
-│
-│── screenshots/
-│   └── chatbot_ui.png            # Screenshot of chatbot interface
-│
-│── reports/
-│   └── chatbot_demo.pdf          # (Optional) PDF with workflow & explanation
-│
-│── requirements.txt              # Python dependencies
-│── README.md                     # Documentation
-│── .gitignore                    # Ignore credentials, cache, pyc, etc.
+## Demo
+
+![Chatbot interface](https://github.com/user-attachments/assets/693001a6-d7df-4a0d-8106-8b1d984988a4)
+
+![Chatbot conversation](https://github.com/user-attachments/assets/b9b5710c-ee72-4955-8e5b-1c4450661b71)
+
+![Chatbot interaction](https://github.com/user-attachments/assets/3b5b0994-c21b-46bd-a555-688792f3807e)
+
+## Run locally
+
+Clone the repository and install its dependencies:
+
+```bash
+git clone https://github.com/SheldonDsouzaML/FUTURE_ML_03.git
+cd FUTURE_ML_03
+pip install -r requirements.txt
 ```
 
----
+Configure Dialogflow credentials using a Google Cloud service-account key. Keep the credential file outside version control and configure the application to read its path from a local environment variable or ignored configuration file.
+
+Start the Streamlit application using the entry-point filename in the repository:
+
+```bash
+streamlit run chatbot_app.py
+```
+
+## Security
+
+- Never commit service-account JSON files, API keys or other credentials.
+- Use least-privilege permissions for the Dialogflow service account.
+- Keep local secrets in environment variables or ignored local configuration.
+
+## Project context
+
+**Programme:** Future Interns — Machine Learning Internship  
+**Project:** Task 3 — Customer Support Chatbot
 
 ---
 
-## 📸 Demo Screenshot
-
-<img width="1919" height="1028" alt="Screenshot 2025-09-30 190527" src="https://github.com/user-attachments/assets/693001a6-d7df-4a0d-8106-8b1d984988a4" />
-
-<img width="1915" height="1022" alt="Screenshot 2025-09-30 190550" src="https://github.com/user-attachments/assets/b9b5710c-ee72-4955-8e5b-1c4450661b71" />
-
-<img width="1919" height="1024" alt="Screenshot 2025-09-30 190604" src="https://github.com/user-attachments/assets/3b5b0994-c21b-46bd-a555-688792f3807e" />
-
----
-
-## 🚀 How to Run
-1. Clone this repo  
-   ```bash
-   git clone https://github.com/SheldonDsouzaML/FUTURE_ML_03.git
-2. Navigate into the project folder:
-   cd FUTURE_ML_03/code
-
-3. Install dependencies:
-   pip install -r requirements.txt
-
-4.Add your Dialogflow credentials file:
-   Place your service_account.json in the project folder.
-   Update app.py if your filename differs.
-   
-4.  Run the Streamlit app:
-    ```bash
-    streamlit run chatbot_app.py
-    ```
-
-📌 Internship Details
-
-- **Internship Program** : Future Interns – Machine Learning Internship
-
-- **Candidate ID (CIN)** : FIT/SEP25/ML2769
-
-
-- **Task** : Customer Support Chatbot (Task 3)
-
----
-
-## 👨‍💻 Internship
-This project is part of **Future Interns – Machine Learning Internship**.  
-
----
-
+Educational prototype; production deployment would require additional monitoring, privacy controls and reliability testing.
